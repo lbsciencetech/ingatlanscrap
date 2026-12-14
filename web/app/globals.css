@@ -256,36 +256,6 @@ h1 em { font-style: italic; color: var(--accent); }
 .btn.outline { background: transparent; color: var(--accent); border-color: var(--accent); font-size: 14px; padding: 8px 16px; }
 .btn.outline:hover { background: var(--accent-soft); }
 
-.keybox { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; }
-.keybox .keylabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 600;
-}
-.keybox .req {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 1px 7px;
-}
-.keybox .icon { width: 16px; height: 16px; color: var(--muted); }
-.keyrow { margin-top: 10px; }
-.keyrow input {
-  width: 100%;
-  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 9px 12px;
-}
-.keyrow p { margin: 6px 0 0; }
-
 /* ── panels ── */
 .results-anchor { scroll-margin-top: 70px; }
 .panel {

@@ -41,5 +41,4 @@ export type SearchRequest = {
   dryRun: boolean;
   screenshots: boolean; // ask the server for browser screenshots
   maxResults: number; // listings to scrape, 0-100
-  apiKey: string; // required: the user's Anthropic key, forwarded to the MCP server
 };

@@ -22,13 +22,6 @@ export async function POST(request: Request): Promise<Response> {
   if (!Number.isInteger(maxResults) || maxResults < 0 || maxResults > 100) {
     return Response.json({ error: "maxResults must be an integer between 0 and 100" }, { status: 400 });
   }
-  const apiKey = typeof body.apiKey === "string" ? body.apiKey.trim() : "";
-  if (!apiKey) {
-    return Response.json({ error: "an Anthropic API key is required" }, { status: 400 });
-  }
-  if (apiKey.length > 300 || /\s/.test(apiKey)) {
-    return Response.json({ error: "invalid API key format" }, { status: 400 });
-  }
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
@@ -46,7 +39,6 @@ export async function POST(request: Request): Promise<Response> {
           dryRun: Boolean(body.dryRun),
           screenshots: Boolean(body.screenshots),
           maxResults,
-          apiKey,
         },
         emit,
         request.signal, // closing the tab kills the Python server and its browser

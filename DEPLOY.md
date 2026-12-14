@@ -54,7 +54,7 @@ Sur le VPS :
 cd /opt/ingatlanscrap
 cp .env.example .env
 openssl rand -base64 24        # → un mot de passe solide pour APP_PASSWORD
-nano .env                      # remplis APP_PASSWORD, NGROK_AUTHTOKEN, NGROK_URL
+nano .env                      # remplis ANTHROPIC_API_KEY, APP_PASSWORD, NGROK_AUTHTOKEN, NGROK_URL
 chmod 600 .env
 ```
 
@@ -70,8 +70,9 @@ Ouvre ton `NGROK_URL` :
 1. ngrok gratuit affiche d'abord une page d'avertissement → clique **Visit Site**
    (une fois par navigateur) ;
 2. le navigateur demande l'identifiant (`APP_USER`, par défaut `admin`) et le mot de passe ;
-3. sur la page, chaque utilisateur saisit **sa propre clé API Anthropic** (obligatoire,
-   jamais stockée) : le serveur n'en a pas.
+3. décris le logement et lance la recherche : Claude est appelé avec la clé
+   `ANTHROPIC_API_KEY` du serveur, les utilisateurs n'ont **aucune clé** à saisir.
+   (Toutes les recherches sont facturées sur cette clé : garde le mot de passe de la page.)
 
 Les conteneurs redémarrent seuls (plantage, reboot du VPS) grâce à `restart: unless-stopped`.
 
@@ -101,6 +102,7 @@ il faudra un VPS chez un autre hébergeur ou un proxy résidentiel.
 
 | Variable | Rôle |
 |---|---|
+| `ANTHROPIC_API_KEY` | clé Claude du serveur, utilisée pour toutes les recherches |
 | `APP_USER` / `APP_PASSWORD` | identifiants de la page (HTTP Basic, protégé par le HTTPS de ngrok) |
 | `NGROK_AUTHTOKEN` / `NGROK_URL` | tunnel ngrok et ton domaine statique |
 | `MAX_CONCURRENT_SEARCHES` | recherches simultanées (2 par défaut) ; les suivantes attendent leur tour |

@@ -1,6 +1,7 @@
 // Server-side only (imported by the API route): MCP client that runs
 // ../mcp_server.py and calls its search_flats tool. The MCP server calls
-// Claude with the API key the user typed in the page (required).
+// Claude with the server's own key (ANTHROPIC_API_KEY of this process, or
+// the project's .env, which mcp_server.py reads).
 import path from "node:path";
 import readline from "node:readline";
 import type { Readable } from "node:stream";
@@ -46,11 +47,12 @@ async function acquireSlot(emit: (e: SearchEvent) => void, signal: AbortSignal):
   };
 }
 
-// Give the server only a minimal environment (PATH, HOME, …) plus the user's
-// key, so it never inherits another key from the web app by accident.
-function serverEnv(apiKey: string): Record<string, string> {
+// Give the server only a minimal environment (PATH, HOME, …) plus the
+// server's Anthropic key, so no other secret (APP_PASSWORD…) leaks into it.
+function serverEnv(): Record<string, string> {
   const env: Record<string, string> = { ...getDefaultEnvironment(), PYTHONUNBUFFERED: "1" };
-  env.INGATLAN_CLIENT_API_KEY = apiKey;
+  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  if (key) env.ANTHROPIC_API_KEY = key;
   return env;
 }
 
@@ -106,7 +108,7 @@ async function runOne(req: SearchRequest, emit: Emit, signal: AbortSignal): Prom
     args: [path.join(ROOT, "mcp_server.py")],
     cwd: ROOT,
     stderr: "pipe",
-    env: serverEnv(req.apiKey),
+    env: serverEnv(),
   });
   pipeLines(transport.stderr as Readable | null, (line) => {
     const event = toEvent(line);

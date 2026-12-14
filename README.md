@@ -28,14 +28,12 @@ web page (Next.js)  ──MCP stdio──>  mcp_server.py ──> Claude: descri
 ingatlan.com has no public search API: filling in the real form means the results are
 exactly what the site shows.
 
-## Anthropic API key (required)
+## Anthropic API key (server side)
 
-The app calls Claude, so **an Anthropic API key is required**. Create one at
-[console.anthropic.com](https://console.anthropic.com/settings/keys).
-
-- **Web page**: each user enters their own key in the key field. It is sent with each
-  search only and never stored. Without a key, the search does not start.
-- **Command line**: put `ANTHROPIC_API_KEY` in `.env` (or in your environment).
+The app calls Claude with **the server's own key**: users of the web page don't need one.
+Create a key at [console.anthropic.com](https://console.anthropic.com/settings/keys) and
+put `ANTHROPIC_API_KEY` in `.env` (or in the environment of the web server / Docker).
+Every search is billed to that key, so keep the page behind its password (`APP_PASSWORD`).
 
 ## Local setup
 
@@ -50,7 +48,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m camoufox fetch      # downloads the Camoufox browser
 
-cp .env.example .env                    # key used by the command-line client
+cp .env.example .env                    # put ANTHROPIC_API_KEY in it
 ```
 
 ### Web page
@@ -61,7 +59,7 @@ npm ci
 npm run dev                             # http://localhost:3000
 ```
 
-Enter your API key, describe the property, then click **Search**. The *Build search only*
+Describe the property, then click **Search**. The *Build search only*
 mode only asks Claude for the criteria, without starting the browser.
 
 ### Command line

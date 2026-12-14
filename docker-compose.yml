@@ -8,6 +8,8 @@ services:
     environment:
       APP_USER: ${APP_USER:-admin}
       APP_PASSWORD: ${APP_PASSWORD:?set APP_PASSWORD in .env}
+      # Claude is called with this server key: users don't need their own.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?set ANTHROPIC_API_KEY in .env}
       MAX_CONCURRENT_SEARCHES: ${MAX_CONCURRENT_SEARCHES:-2}
     # Firefox needs more shared memory than Docker's 64 MB default.
     shm_size: 1gb

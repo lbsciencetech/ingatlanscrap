@@ -228,8 +228,8 @@ function HowItWorks() {
         <div className="note">
           <Icon name="lock" />
           <div>
-            <b>Your API key stays with you.</b> Each search needs your own Anthropic key: it is sent with
-            that one search only and never stored.
+            <b>Nothing to set up.</b> Claude runs on the server: no account or API key needed, just
+            describe what you are looking for.
           </div>
         </div>
         <div className="note">
@@ -256,8 +256,6 @@ export default function Page() {
   const [screenshots, setScreenshots] = useState(false);
   const [zoomed, setZoomed] = useState<number | null>(null);
   const [maxResults, setMaxResults] = useState(20);
-  // Required. Kept in memory only (never stored), sent with each search.
-  const [apiKey, setApiKey] = useState("");
   const [running, setRunning] = useState(false);
   const [ranDryRun, setRanDryRun] = useState(false);
   const [steps, setSteps] = useState<Step[]>([]);
@@ -267,7 +265,7 @@ export default function Page() {
 
   async function search(e: React.FormEvent) {
     e.preventDefault();
-    if (!description.trim() || !apiKey.trim() || running) return;
+    if (!description.trim() || running) return;
     const controller = new AbortController();
     abortRef.current = controller;
     setRunning(true);
@@ -281,7 +279,7 @@ export default function Page() {
       const res = await fetch("/api/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ description, dryRun, screenshots, maxResults, apiKey: apiKey.trim() }),
+        body: JSON.stringify({ description, dryRun, screenshots, maxResults }),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) {
@@ -399,33 +397,12 @@ export default function Page() {
                 Cancel
               </button>
             ) : (
-              <button type="submit" className="btn" disabled={!description.trim() || !apiKey.trim()}
-                      title={!apiKey.trim() ? "Enter your Anthropic API key first" : undefined}>
+              <button type="submit" className="btn" disabled={!description.trim()}>
                 Search <span aria-hidden="true">→</span>
               </button>
             )}
           </div>
 
-          <div className="keybox">
-            <label htmlFor="apikey" className="keylabel"><Icon name="lock" /> Anthropic API key <span className="req">required</span></label>
-            <div className="keyrow">
-              <input
-                id="apikey"
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                required
-                placeholder="sk-ant-…"
-                value={apiKey}
-                disabled={running}
-                onChange={(e) => setApiKey(e.target.value)}
-              />
-              <p className="muted small">
-                Sent with each search only, never stored. Get one at{" "}
-                <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">console.anthropic.com</a>.
-              </p>
-            </div>
-          </div>
         </form>
 
         <div ref={resultsRef} className="results-anchor" />
